@@ -1,0 +1,142 @@
+   
+   
+/* ---------------Seccion de declaraciones preliminares--------------------*/
+package ejemplocup;
+
+/* Import the class java_cup.runtime.*  */
+import java_cup.runtime.*;
+import java.io.FileReader;
+   
+/* Codigo del parser, se copia integramente a la clase final.
+    Agregamos el manejo de errores. */
+parser code {:
+    
+    /* Reporte de error encontrado. */
+    public void report_error(String message, Object info) {
+        StringBuilder m = new StringBuilder("Error");
+        if (info instanceof java_cup.runtime.Symbol) {
+            java_cup.runtime.Symbol s = ((java_cup.runtime.Symbol) info);
+            if (s.left >= 0) {                
+                m.append(" in line "+(s.left+1));
+                if (s.right >= 0)
+                    m.append(", column "+(s.right+1));
+            }
+        }
+        m.append(" : "+message);
+        System.err.println(m);
+    }
+   
+    /* Cuando se encuentra un error de donde el sistema no puede
+        recuperarse, se lanza un error fatal. Se despliega el mensaje
+        de error y se finaliza la ejecucion. */
+    public void report_fatal_error(String message, Object info) {
+        report_error(message, info);
+        System.exit(1);
+    }
+
+    /* Metodo main para garantizar la ejecucion del analizador
+       lexico y sintactico, ademas que se pase como parametro la tabla
+       de simbolos correspondiente. */
+    public static void main(String[] args){
+        try {
+            AnalizadorSintactico asin = new AnalizadorSintactico(
+                    new AnalizadorLexico( new FileReader(args[0])));
+            Object result = asin.parse().value;
+            System.out.println("\n*** Resultados finales ***");
+        } catch (Exception ex) {
+            ex.printStackTrace();
+        }
+    }
+:};
+   
+
+   
+/* ------------Declaracion de simbolos terminales y no terminales---------- */
+   
+/* Terminales (tokens obtenidos por el analizador lexico).  
+
+   Terminales que no tienen un valor son listados primero, los terminales que
+   tienen un valor como los enteros son listados en la segunda o demas lineas. */
+terminal           PUNTOYCOMA, OP_SUMA, ID;
+terminal Integer   ENTERO;
+terminal Float     NUREAL; 
+terminal String    RUSE, NPROGRAM, DBEGIN, DEND, DCRT;
+
+/* No terminales usados en la seccion gramatical. 
+
+   Primero se lista los no terminales que tienen un valor Object y despues
+   se lista los no terminales que tienen un entero. Un Object se refiere a que
+   no tienen tipo, pudiendo ser entero o String. */
+
+non terminal Object   programapascal, nombre,inicio,cabecera, iniciobegin, cuerpobegin, finbegin; 
+    
+   
+
+    programapascal ::= programapascal inicio
+                  |
+                  inicio
+                  ;
+/* inicio es donde vamos a ir derivando todo lo que contiene el programa. 
+Este tendrá cabecera, declaraciones, inicio y fin del programa y el cuerpo del programa.
+*/
+   
+   inicio ::= cabecera:e 
+                  {:
+                    System.out.println(" "); 
+                  :}
+                   PUNTOYCOMA
+                  
+                   iniciobegin
+                   |
+                   cuerpobegin
+                   {:
+                    System.out.println(" "); 
+                   :} 
+                  PUNTOYCOMA 
+                   |
+                   finbegin
+                   ;
+                  
+                  
+/* la cabecera esta conformada por la palabra reservada program y un id */              
+
+      cabecera ::= NPROGRAM:e nombre
+                  {:
+                    RESULT = e;
+                  :}
+                   ;
+
+        nombre::= ID:d
+                  {:
+                    RESULT=d;
+                  :}
+                  ;
+
+  /*INICAR  EL CUERPO DEL PROGRAMA , BEGIN END*/
+
+
+     iniciobegin::=DBEGIN:a 
+                    {:
+                      RESULT=a;
+                    :}
+                    ;
+
+    
+    finbegin::=DEND:a 
+                {:
+                  RESULT=a;
+                :}
+                ;
+
+
+
+   
+
+
+
+
+
+
+   
+
+

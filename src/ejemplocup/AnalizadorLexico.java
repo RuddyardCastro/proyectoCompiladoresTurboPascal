@@ -38,12 +38,13 @@ class AnalizadorLexico implements java_cup.runtime.Scanner {
    * Translates characters to character classes
    */
   private static final String ZZ_CMAP_PACKED = 
-    "\11\0\1\3\1\2\1\0\1\3\1\1\22\0\1\3\12\0\1\10"+
-    "\2\0\1\7\1\0\1\4\11\5\1\0\1\11\5\0\1\16\1\6"+
-    "\1\34\1\6\1\30\1\6\1\15\5\6\1\17\1\6\1\14\1\12"+
-    "\1\6\1\13\1\27\1\35\1\26\5\6\6\0\1\24\1\6\1\36"+
-    "\1\6\1\33\1\6\1\23\5\6\1\25\1\6\1\22\1\20\1\6"+
-    "\1\21\1\32\1\37\1\31\5\6\uff85\0";
+    "\11\0\1\3\1\2\1\0\1\3\1\1\22\0\1\3\6\0\1\56"+
+    "\1\54\1\55\1\0\1\52\2\0\1\7\1\0\1\4\11\5\1\0"+
+    "\1\53\5\0\1\14\1\24\1\50\1\34\1\25\1\6\1\13\1\6"+
+    "\1\26\2\6\1\40\1\15\1\27\1\12\1\10\1\6\1\11\1\45"+
+    "\1\37\1\44\1\6\1\36\3\6\6\0\1\22\1\30\1\51\1\35"+
+    "\1\31\1\6\1\21\1\6\1\32\2\6\1\43\1\23\1\33\1\20"+
+    "\1\16\1\6\1\17\1\47\1\42\1\46\1\6\1\41\3\6\uff85\0";
 
   /** 
    * Translates characters to character classes
@@ -56,11 +57,13 @@ class AnalizadorLexico implements java_cup.runtime.Scanner {
   private static final int [] ZZ_ACTION = zzUnpackAction();
 
   private static final String ZZ_ACTION_PACKED_0 =
-    "\1\0\1\1\2\2\2\3\1\4\1\5\1\6\6\4"+
-    "\1\0\1\7\12\4\1\10\2\4\1\11\4\4\1\12";
+    "\1\0\1\1\2\2\2\3\1\4\1\5\14\4\1\6"+
+    "\1\7\1\10\1\11\1\12\1\0\1\13\14\4\1\0"+
+    "\1\14\3\4\1\15\5\4\1\16\6\4\1\17\2\4"+
+    "\1\20\6\4\1\21\1\22";
 
   private static int [] zzUnpackAction() {
-    int [] result = new int[36];
+    int [] result = new int[69];
     int offset = 0;
     offset = zzUnpackAction(ZZ_ACTION_PACKED_0, offset, result);
     return result;
@@ -85,14 +88,18 @@ class AnalizadorLexico implements java_cup.runtime.Scanner {
   private static final int [] ZZ_ROWMAP = zzUnpackRowMap();
 
   private static final String ZZ_ROWMAP_PACKED_0 =
-    "\0\0\0\40\0\100\0\40\0\140\0\200\0\240\0\40"+
-    "\0\40\0\300\0\340\0\u0100\0\u0120\0\u0140\0\u0160\0\140"+
-    "\0\u0180\0\u01a0\0\u01c0\0\u01e0\0\u0200\0\u0220\0\u0240\0\u0260"+
-    "\0\u0280\0\u02a0\0\u02c0\0\240\0\u02e0\0\u0300\0\240\0\u0320"+
-    "\0\u0340\0\u0360\0\u0380\0\240";
+    "\0\0\0\57\0\136\0\57\0\215\0\274\0\353\0\57"+
+    "\0\u011a\0\u0149\0\u0178\0\u01a7\0\u01d6\0\u0205\0\u0234\0\u0263"+
+    "\0\u0292\0\u02c1\0\u02f0\0\u031f\0\57\0\57\0\57\0\57"+
+    "\0\u034e\0\215\0\u037d\0\u03ac\0\u03db\0\u040a\0\u0439\0\u0468"+
+    "\0\u0497\0\u04c6\0\u04f5\0\u0524\0\u0553\0\u0582\0\u05b1\0\u034e"+
+    "\0\57\0\u05e0\0\u060f\0\u063e\0\353\0\u066d\0\u069c\0\u06cb"+
+    "\0\u06fa\0\u0729\0\353\0\u0758\0\u0787\0\u07b6\0\u07e5\0\u0814"+
+    "\0\u0843\0\353\0\u0872\0\u08a1\0\353\0\u08d0\0\u08ff\0\u092e"+
+    "\0\u095d\0\u098c\0\u09bb\0\353\0\353";
 
   private static int [] zzUnpackRowMap() {
-    int [] result = new int[36];
+    int [] result = new int[69];
     int offset = 0;
     offset = zzUnpackRowMap(ZZ_ROWMAP_PACKED_0, offset, result);
     return result;
@@ -115,30 +122,50 @@ class AnalizadorLexico implements java_cup.runtime.Scanner {
   private static final int [] ZZ_TRANS = zzUnpackTrans();
 
   private static final String ZZ_TRANS_PACKED_0 =
-    "\1\2\1\3\2\4\1\5\1\6\1\7\1\2\1\10"+
-    "\1\11\1\12\5\7\1\13\5\7\1\14\2\7\1\15"+
-    "\2\7\1\16\1\7\1\17\1\7\42\0\1\4\41\0"+
-    "\2\20\1\0\1\21\34\0\2\6\1\0\1\21\34\0"+
-    "\3\7\3\0\26\7\4\0\3\7\3\0\1\7\1\22"+
-    "\24\7\4\0\3\7\3\0\7\7\1\23\16\7\4\0"+
-    "\3\7\3\0\15\7\1\24\10\7\4\0\3\7\3\0"+
-    "\20\7\1\25\5\7\4\0\3\7\3\0\1\7\1\26"+
-    "\24\7\4\0\3\7\3\0\7\7\1\27\16\7\4\0"+
-    "\2\21\36\0\3\7\3\0\2\7\1\30\23\7\4\0"+
-    "\3\7\3\0\10\7\1\31\15\7\4\0\3\7\3\0"+
-    "\16\7\1\32\7\7\4\0\3\7\3\0\21\7\1\33"+
-    "\4\7\4\0\3\7\3\0\23\7\1\34\2\7\4\0"+
-    "\3\7\3\0\25\7\1\34\4\0\3\7\3\0\3\7"+
-    "\1\35\22\7\4\0\3\7\3\0\11\7\1\36\14\7"+
-    "\4\0\3\7\3\0\15\7\1\37\10\7\4\0\3\7"+
-    "\3\0\20\7\1\37\5\7\4\0\3\7\3\0\1\7"+
-    "\1\40\24\7\4\0\3\7\3\0\7\7\1\41\16\7"+
-    "\4\0\3\7\3\0\4\7\1\42\21\7\4\0\3\7"+
-    "\3\0\12\7\1\43\13\7\4\0\3\7\3\0\5\7"+
-    "\1\44\20\7\4\0\3\7\3\0\13\7\1\44\12\7";
+    "\1\2\1\3\2\4\1\5\1\6\1\7\1\10\1\11"+
+    "\5\7\1\12\5\7\1\13\1\14\2\7\1\15\1\16"+
+    "\4\7\1\17\2\7\1\20\2\7\1\21\1\7\1\22"+
+    "\1\7\1\23\1\24\1\25\1\26\1\27\1\30\1\31"+
+    "\61\0\1\4\60\0\2\32\1\0\1\33\53\0\2\6"+
+    "\1\0\1\33\53\0\3\7\1\0\42\7\11\0\3\7"+
+    "\1\0\1\7\1\34\40\7\11\0\3\7\1\0\7\7"+
+    "\1\35\32\7\11\0\3\7\1\0\15\7\1\36\24\7"+
+    "\11\0\3\7\1\0\17\7\1\37\22\7\11\0\3\7"+
+    "\1\0\21\7\1\40\20\7\11\0\3\7\1\0\23\7"+
+    "\1\41\16\7\11\0\3\7\1\0\1\7\1\42\40\7"+
+    "\11\0\3\7\1\0\7\7\1\43\32\7\11\0\3\7"+
+    "\1\0\35\7\1\44\4\7\11\0\3\7\1\0\37\7"+
+    "\1\45\2\7\11\0\3\7\1\0\1\7\1\46\40\7"+
+    "\11\0\3\7\1\0\7\7\1\47\32\7\5\0\56\50"+
+    "\1\51\4\0\2\33\55\0\3\7\1\0\2\7\1\52"+
+    "\37\7\11\0\3\7\1\0\10\7\1\53\31\7\11\0"+
+    "\3\7\1\0\3\7\1\54\36\7\11\0\3\7\1\0"+
+    "\24\7\1\55\15\7\11\0\3\7\1\0\11\7\1\56"+
+    "\30\7\11\0\3\7\1\0\25\7\1\55\14\7\11\0"+
+    "\3\7\1\0\16\7\1\57\23\7\11\0\3\7\1\0"+
+    "\22\7\1\60\17\7\11\0\3\7\1\0\15\7\1\61"+
+    "\24\7\11\0\3\7\1\0\21\7\1\62\20\7\11\0"+
+    "\3\7\1\0\27\7\1\63\12\7\11\0\3\7\1\0"+
+    "\32\7\1\63\7\7\11\0\3\7\1\0\3\7\1\64"+
+    "\36\7\11\0\3\7\1\0\11\7\1\65\30\7\11\0"+
+    "\3\7\1\0\16\7\1\66\23\7\11\0\3\7\1\0"+
+    "\22\7\1\67\17\7\11\0\3\7\1\0\27\7\1\70"+
+    "\12\7\11\0\3\7\1\0\32\7\1\71\7\7\11\0"+
+    "\3\7\1\0\35\7\1\72\4\7\11\0\3\7\1\0"+
+    "\37\7\1\72\2\7\11\0\3\7\1\0\1\7\1\73"+
+    "\40\7\11\0\3\7\1\0\7\7\1\74\32\7\11\0"+
+    "\3\7\1\0\17\7\1\75\22\7\11\0\3\7\1\0"+
+    "\23\7\1\75\16\7\11\0\3\7\1\0\15\7\1\76"+
+    "\24\7\11\0\3\7\1\0\21\7\1\77\20\7\11\0"+
+    "\3\7\1\0\4\7\1\100\35\7\11\0\3\7\1\0"+
+    "\12\7\1\101\27\7\11\0\3\7\1\0\30\7\1\102"+
+    "\11\7\11\0\3\7\1\0\33\7\1\103\6\7\11\0"+
+    "\3\7\1\0\5\7\1\104\34\7\11\0\3\7\1\0"+
+    "\13\7\1\104\26\7\11\0\3\7\1\0\17\7\1\105"+
+    "\22\7\11\0\3\7\1\0\23\7\1\105\16\7\5\0";
 
   private static int [] zzUnpackTrans() {
-    int [] result = new int[928];
+    int [] result = new int[2538];
     int offset = 0;
     offset = zzUnpackTrans(ZZ_TRANS_PACKED_0, offset, result);
     return result;
@@ -176,11 +203,11 @@ class AnalizadorLexico implements java_cup.runtime.Scanner {
   private static final int [] ZZ_ATTRIBUTE = zzUnpackAttribute();
 
   private static final String ZZ_ATTRIBUTE_PACKED_0 =
-    "\1\0\1\11\1\1\1\11\3\1\2\11\6\1\1\0"+
-    "\24\1";
+    "\1\0\1\11\1\1\1\11\3\1\1\11\14\1\4\11"+
+    "\1\1\1\0\15\1\1\0\1\11\34\1";
 
   private static int [] zzUnpackAttribute() {
-    int [] result = new int[36];
+    int [] result = new int[69];
     int offset = 0;
     offset = zzUnpackAttribute(ZZ_ATTRIBUTE_PACKED_0, offset, result);
     return result;
@@ -292,7 +319,7 @@ class AnalizadorLexico implements java_cup.runtime.Scanner {
     char [] map = new char[0x10000];
     int i = 0;  /* index in packed string  */
     int j = 0;  /* index in unpacked array */
-    while (i < 112) {
+    while (i < 140) {
       int  count = packed.charAt(i++);
       char value = packed.charAt(i++);
       do map[j++] = value; while (--count > 0);
@@ -635,51 +662,95 @@ class AnalizadorLexico implements java_cup.runtime.Scanner {
         case 1: 
           { throw new Error("Caracter ilegal <"+yytext()+">");
           }
-        case 11: break;
+        case 19: break;
         case 2: 
           { /* ignora el espacio */
           }
-        case 12: break;
-        case 3: 
-          { System.out.print(yytext( )); 
-                      return symbol(sym.ENTERO, new Integer(yytext()));
-          }
-        case 13: break;
-        case 4: 
-          { System.out.print(yytext( )); 
-                      return symbol(sym.ID, new String(yytext()));
-          }
-        case 14: break;
-        case 5: 
-          { System.out.print(" + ");
-                          return symbol(sym.OP_SUMA);
-          }
-        case 15: break;
-        case 6: 
-          { System.out.print(" ; ");
-                          return symbol(sym.PUNTOYCOMA);
-          }
-        case 16: break;
-        case 7: 
-          { System.out.print(yytext()); 
-                      return symbol(sym.NUREAL, new Float(yytext()));
-          }
-        case 17: break;
-        case 8: 
-          { System.out.print(" CRT");
-                         return symbol(sym.DCRT);
-          }
-        case 18: break;
-        case 9: 
-          { System.out.print(" USES");
-                          return symbol(sym.RUSE);
-          }
-        case 19: break;
-        case 10: 
-          { System.out.print(" PROGRAM ");
-                          return symbol(sym.NPROGRAM);
-          }
         case 20: break;
+        case 3: 
+          { System.out.print(" " + yytext() + " "); 
+
+
+/*Se cambio por que esta programa usa un java 7 y da un error pero es mas moderno value of */
+
+                             return symbol(sym.ENTERO, Integer.valueOf(yytext()));
+          }
+        case 21: break;
+        case 4: 
+          { System.out.print(" ID:" + yytext() + " "); 
+                             return symbol(sym.ID, yytext());
+          }
+        case 22: break;
+        case 5: 
+          { System.out.print(" . ");
+                             return symbol(sym.PUNTO);
+          }
+        case 23: break;
+        case 6: 
+          { System.out.print(" + ");
+                             return symbol(sym.OP_SUMA);
+          }
+        case 24: break;
+        case 7: 
+          { System.out.print(" ; ");
+                             return symbol(sym.PUNTOYCOMA);
+          }
+        case 25: break;
+        case 8: 
+          { System.out.print(" ( ");
+                             return symbol(sym.PAR_A);
+          }
+        case 26: break;
+        case 9: 
+          { System.out.print(" ) ");
+                             return symbol(sym.PAR_C);
+          }
+        case 27: break;
+        case 10: 
+          { System.out.print(" ' ");
+                             return symbol(sym.COMILLA);
+          }
+        case 28: break;
+        case 11: 
+          { System.out.print(" " + yytext() + " "); 
+                             return symbol(sym.NUREAL, Float.valueOf(yytext()));
+          }
+        case 29: break;
+        case 12: 
+          { System.out.print(" CADENA "); 
+                             return symbol(sym.LITERAL_STR, yytext());
+          }
+        case 30: break;
+        case 13: 
+          { System.out.print(" END ");
+                             return symbol(sym.DEND);
+          }
+        case 31: break;
+        case 14: 
+          { System.out.print(" CRT ");
+                             return symbol(sym.DCRT);
+          }
+        case 32: break;
+        case 15: 
+          { System.out.print(" USES ");
+                             return symbol(sym.RUSE);
+          }
+        case 33: break;
+        case 16: 
+          { System.out.print(" BEGIN ");
+                             return symbol(sym.DBEGIN);
+          }
+        case 34: break;
+        case 17: 
+          { System.out.print(" PROGRAM ");
+                             return symbol(sym.NPROGRAM);
+          }
+        case 35: break;
+        case 18: 
+          { System.out.print(" WRITELN ");
+                             return symbol(sym.WRITELN);
+          }
+        case 36: break;
         default: 
           if (zzInput == YYEOF && zzStartRead == zzCurrentPos) {
             zzAtEOF = true;

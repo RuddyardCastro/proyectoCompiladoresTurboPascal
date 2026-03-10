@@ -86,45 +86,69 @@ NumReal=({Entero}+) "." ({Entero}*)
       estados intermedios.*/
    
 <YYINITIAL> {
-   
-    /* 							DECLARANDO LOS OPERADORES            */
-    "+"                {  System.out.print(" + ");
-                          return symbol(sym.OP_SUMA); }
     
+    /* 1. ESPACIOS: Siempre primero para "limpiar" el camino del scanner */
+    {Espacio}           { /* ignora el espacio */ } 
 
-    /* 							DECLARANDO SIMBOLOS           */
+    /* 2. PALABRAS RESERVADAS: Deben ir ANTES que los identificadores */
+    "PROGRAM" | "program"  { System.out.print(" PROGRAM ");
+                             return symbol(sym.NPROGRAM); }
 
-    ";"                {  System.out.print(" ; ");
-                          return symbol(sym.PUNTOYCOMA); }
+    "BEGIN" | "begin"      { System.out.print(" BEGIN ");
+                             return symbol(sym.DBEGIN); }
 
-    			
-    "PROGRAM" |"program"  {  System.out.print(" PROGRAM ");
-                          return symbol(sym.NPROGRAM); }
-    /*PALBRA RESERVADA */
-    "USES" | "uses"       {  System.out.print(" USES");
-                          return symbol(sym.RUSE); }
+    "END" | "end"          { System.out.print(" END ");
+                             return symbol(sym.DEND); }
 
-    "CRT" | "crt"        { System.out.print(" CRT");
-                         return symbol(sym.DCRT);}
+    "WRITELN" | "writeln"  { System.out.print(" WRITELN ");
+                             return symbol(sym.WRITELN); }
+
+    "USES" | "uses"        { System.out.print(" USES ");
+                             return symbol(sym.RUSE); }
+
+    "CRT" | "crt"          { System.out.print(" CRT ");
+                             return symbol(sym.DCRT); }
+
+    /* 3. OPERADORES Y SÍMBOLOS: Individuales */
+    "+"                    { System.out.print(" + ");
+                             return symbol(sym.OP_SUMA); }
+
+    ";"                    { System.out.print(" ; ");
+                             return symbol(sym.PUNTOYCOMA); }
+
+    "."                    { System.out.print(" . ");
+                             return symbol(sym.PUNTO); }
+
+    "("                    { System.out.print(" ( ");
+                             return symbol(sym.PAR_A); }
+
+    ")"                    { System.out.print(" ) ");
+                             return symbol(sym.PAR_C); }
+
+    "'"                    { System.out.print(" ' ");
+                             return symbol(sym.COMILLA); }
+
+    /* 4. LITERALES: Cadenas de texto */
+    "'" [^']* "'"          { System.out.print(" CADENA "); 
+                             return symbol(sym.LITERAL_STR, yytext()); }
+
+    /* 5. EXPRESIONES REGULARES: Identificadores y Números (Al final) */
+    
+    /* Si es un identificador, verificamos que no sea una palabra reservada 
+       poniéndolo debajo de ellas */
+    {Identificador}        { System.out.print(" ID:" + yytext() + " "); 
+                             return symbol(sym.ID, yytext()); }
+
+    {Entero}               { System.out.print(" " + yytext() + " "); 
 
 
+/*Se cambio por que esta programa usa un java 7 y da un error pero es mas moderno value of */
 
-    /* Si se encuentra un entero, se imprime, se regresa un token numero
-        que representa un entero y el valor que se obtuvo de la cadena yytext
-        al convertirla a entero. yytext es el token encontrado. */
-    {Entero}      {   System.out.print(yytext( )); 
-                      return symbol(sym.ENTERO, new Integer(yytext())); }
+                             return symbol(sym.ENTERO, Integer.valueOf(yytext())); }
 
-    {Identificador}      {   System.out.print(yytext( )); 
-                      return symbol(sym.ID, new String(yytext())); }
-
-    {NumReal}      {   System.out.print(yytext()); 
-                      return symbol(sym.NUREAL, new Float(yytext())); }
-
-    /* No hace nada si encuentra el espacio en blanco */
-    {Espacio}       { /* ignora el espacio */ } 
+    {NumReal}              { System.out.print(" " + yytext() + " "); 
+                             return symbol(sym.NUREAL, Float.valueOf(yytext())); }
 }
-
 
 /* Si el token contenido en la entrada no coincide con ninguna regla
     entonces se marca un token ilegal */

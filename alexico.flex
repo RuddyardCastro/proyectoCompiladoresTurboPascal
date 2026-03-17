@@ -95,10 +95,10 @@ NumReal=({Entero}+) "." ({Entero}*)
                              return symbol(sym.NPROGRAM); }
 
     "BEGIN" | "begin"      { System.out.print(" BEGIN ");
-                             return symbol(sym.DBEGIN); }
+                             return symbol(sym.BEGIN); }
 
     "END" | "end"          { System.out.print(" END ");
-                             return symbol(sym.DEND); }
+                             return symbol(sym.END); }
 
     "WRITELN" | "writeln"  { System.out.print(" WRITELN ");
                              return symbol(sym.WRITELN); }
@@ -107,7 +107,11 @@ NumReal=({Entero}+) "." ({Entero}*)
                              return symbol(sym.RUSE); }
 
     "CRT" | "crt"          { System.out.print(" CRT ");
-                             return symbol(sym.DCRT); }
+                             return symbol(sym.CRT); }
+
+
+    "READKEY" | "readkey"  { System.out.print(" READKEY ");
+                         return symbol(sym.READKEY); }
 
     /* 3. OPERADORES Y SÍMBOLOS: Individuales */
     "+"                    { System.out.print(" + ");

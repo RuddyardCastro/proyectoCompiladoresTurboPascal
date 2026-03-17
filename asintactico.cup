@@ -63,13 +63,13 @@ parser code {:
 
 /* Terminales sin valor asociado */
 
-terminal           PUNTOYCOMA, OP_SUMA, ID, PUNTO, PAR_A, PAR_C, COMILLA, WRITELN;
+terminal           PUNTOYCOMA, OP_SUMA, ID, PUNTO, PAR_A, PAR_C, COMILLA, WRITELN, READKEY;
 
 /* Terminales con valor */
 
 terminal Integer   ENTERO;
 terminal Float     NUREAL; 
-terminal String    RUSE, NPROGRAM, DBEGIN, DEND, DCRT, LITERAL_STR;
+terminal String    RUSE, NPROGRAM, BEGIN, END, CRT, LITERAL_STR;
 
 
 
@@ -81,7 +81,7 @@ terminal String    RUSE, NPROGRAM, DBEGIN, DEND, DCRT, LITERAL_STR;
    se lista los no terminales que tienen un entero. Un Object se refiere a que
    no tienen tipo, pudiendo ser entero o String. */
 
-non terminal Object   programapascal, nombre,inicio,cabecera, iniciobegin, cuerpobegin, finbegin; 
+non terminal Object   programapascal, nombre, inicio, cabecera, bloque_uses, iniciobegin, cuerpobegin, instruccion, finbegin; 
     
    
 
@@ -93,14 +93,22 @@ Este tendrá cabecera, declaraciones, inicio y fin del programa y el cuerpo del 
  
 
 
+ /*e corrigio el error donde se se movi al final por error y falto uses */
+inicio ::= cabecera bloque_uses iniciobegin cuerpobegin finbegin 
+           {: System.out.println("¡Estructura Pascal reconocida con éxito!"); :} ;
 
 /* 1. La cabecera es el bloque completo: program nombre; */
 cabecera ::= NPROGRAM nombre PUNTOYCOMA
             {: System.out.println("Cabecera reconocida"); :} ;
 
-/* 2. El inicio une los bloques sin símbolos extra entre ellos */
-inicio ::= cabecera iniciobegin cuerpobegin finbegin
-           {: System.out.println("Estructura completa reconocida"); :} ;
+
+/*Para que reconsca uses crt; que no lo hacia */
+            
+                bloque_uses ::= RUSE CRT PUNTOYCOMA
+                     {: System.out.println("Libreria CRT detectada"); :}
+                        |  ;
+
+
 
 
 
@@ -112,16 +120,24 @@ inicio ::= cabecera iniciobegin cuerpobegin finbegin
   /*INICAR  EL CUERPO DEL PROGRAMA , BEGIN END*/
 
 
-    iniciobegin ::= DBEGIN:a 
+    iniciobegin ::= BEGIN:a 
                 {: RESULT=a; :} ; 
 
     
-    cuerpobegin ::= WRITELN PAR_A LITERAL_STR:s PAR_C PUNTOYCOMA
-                {: System.out.println("Llamada a writeln detectada con: " + s); :} ;
+    /* Se definen las intrucciones */
+        instruccion ::= WRITELN PAR_A LITERAL_STR:s PAR_C PUNTOYCOMA
+                {: System.out.println("Writeln: " + s); :}
+                | READKEY PUNTOYCOMA
+                {: System.out.println("Readkey detectado"); :} ;
 
-    
+/* Crea la recursividad */
+        cuerpobegin ::= instruccion cuerpobegin 
+                | instruccion ;
+
+
+
    
-    finbegin ::= DEND:a PUNTO
+    finbegin ::= END:a PUNTO
                 {: 
                    System.out.println("Fin del programa (punto final reconocido)");
                    RESULT=a; 

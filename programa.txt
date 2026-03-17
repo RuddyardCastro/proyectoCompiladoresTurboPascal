@@ -1,2 +1,7 @@
-PROGRAM calcularSueldo;
+program Saludo;
+uses crt;
 
+begin
+  writeln('Hola Mundo');
+  readkey;
+end.

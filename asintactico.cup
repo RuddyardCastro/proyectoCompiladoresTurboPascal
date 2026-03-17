@@ -53,14 +53,27 @@ parser code {:
    
 /* ------------Declaracion de simbolos terminales y no terminales---------- */
    
-/* Terminales (tokens obtenidos por el analizador lexico).  
+/* Terminales (tokens obtenidos por el analizador lexico).  */
 
-   Terminales que no tienen un valor son listados primero, los terminales que
+ /*  Terminales que no tienen un valor son listados primero, los terminales que
    tienen un valor como los enteros son listados en la segunda o demas lineas. */
-terminal           PUNTOYCOMA, OP_SUMA, ID;
+
+
+
+
+/* Terminales sin valor asociado */
+
+terminal           PUNTOYCOMA, OP_SUMA, ID, PUNTO, PAR_A, PAR_C, COMILLA, WRITELN, READKEY;
+
+/* Terminales con valor */
+
 terminal Integer   ENTERO;
 terminal Float     NUREAL; 
-terminal String    RUSE, NPROGRAM, DBEGIN, DEND, DCRT;
+terminal String    RUSE, NPROGRAM, BEGIN, END, CRT, LITERAL_STR;
+
+
+
+
 
 /* No terminales usados en la seccion gramatical. 
 
@@ -68,70 +81,70 @@ terminal String    RUSE, NPROGRAM, DBEGIN, DEND, DCRT;
    se lista los no terminales que tienen un entero. Un Object se refiere a que
    no tienen tipo, pudiendo ser entero o String. */
 
-non terminal Object   programapascal, nombre,inicio,cabecera, iniciobegin, cuerpobegin, finbegin; 
+non terminal Object   programapascal, nombre, inicio, cabecera, bloque_uses, iniciobegin, cuerpobegin, instruccion, finbegin; 
     
    
 
-    programapascal ::= programapascal inicio
-                  |
-                  inicio
-                  ;
+    programapascal ::= inicio ;
+
 /* inicio es donde vamos a ir derivando todo lo que contiene el programa. 
 Este tendrá cabecera, declaraciones, inicio y fin del programa y el cuerpo del programa.
 */
-   
-   inicio ::= cabecera:e 
-                  {:
-                    System.out.println(" "); 
-                  :}
-                   PUNTOYCOMA
-                  
-                   iniciobegin
-                   |
-                   cuerpobegin
-                   {:
-                    System.out.println(" "); 
-                   :} 
-                  PUNTOYCOMA 
-                   |
-                   finbegin
-                   ;
-                  
-                  
-/* la cabecera esta conformada por la palabra reservada program y un id */              
+ 
 
-      cabecera ::= NPROGRAM:e nombre
-                  {:
-                    RESULT = e;
-                  :}
-                   ;
 
-        nombre::= ID:d
-                  {:
-                    RESULT=d;
-                  :}
-                  ;
+ /*e corrigio el error donde se se movi al final por error y falto uses */
+inicio ::= cabecera bloque_uses iniciobegin cuerpobegin finbegin 
+           {: System.out.println("¡Estructura Pascal reconocida con éxito!"); :} ;
+
+/* 1. La cabecera es el bloque completo: program nombre; */
+cabecera ::= NPROGRAM nombre PUNTOYCOMA
+            {: System.out.println("Cabecera reconocida"); :} ;
+
+
+/*Para que reconsca uses crt; que no lo hacia */
+            
+                bloque_uses ::= RUSE CRT PUNTOYCOMA
+                     {: System.out.println("Libreria CRT detectada"); :}
+                        |  ;
+
+
+
+
+
+
+
+
+
 
   /*INICAR  EL CUERPO DEL PROGRAMA , BEGIN END*/
 
 
-     iniciobegin::=DBEGIN:a 
-                    {:
-                      RESULT=a;
-                    :}
-                    ;
+    iniciobegin ::= BEGIN:a 
+                {: RESULT=a; :} ; 
 
     
-    finbegin::=DEND:a 
-                {:
-                  RESULT=a;
-                :}
-                ;
+    /* Se definen las intrucciones */
+        instruccion ::= WRITELN PAR_A LITERAL_STR:s PAR_C PUNTOYCOMA
+                {: System.out.println("Writeln: " + s); :}
+                | READKEY PUNTOYCOMA
+                {: System.out.println("Readkey detectado"); :} ;
+
+/* Crea la recursividad */
+        cuerpobegin ::= instruccion cuerpobegin 
+                | instruccion ;
 
 
 
    
+    finbegin ::= END:a PUNTO
+                {: 
+                   System.out.println("Fin del programa (punto final reconocido)");
+                   RESULT=a; 
+                :} ; 
 
+   /*Este conecta con el idetificador */
+    nombre ::= ID:d {: RESULT = d; :} ;
 
 
 
